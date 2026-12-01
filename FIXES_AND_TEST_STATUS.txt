@@ -1,0 +1,21 @@
+VERITY AI - UPDATED PACKAGE NOTES
+
+What is included
+1. The existing premium Streamlit interface, navigation, evidence cards, report screens, and JSON/Markdown/PDF export workflow are retained.
+2. Added deterministic schedule-context parsing for weekdays, weekends, named days, and Monday-Friday ranges.
+3. Retrieval keeps semantically related pairs available for review and records whether their explicit schedule contexts overlap.
+4. The reflection safety guard now changes a purported contradiction between disjoint explicit day scopes (for example, Monday-Friday versus Saturday) to RELATED_BUT_NOT_CONTRADICTORY.
+5. When two day-scoped opening-hours claims give the same explicit clock-time set, the guard classifies them as CONSISTENT. Matching explicit closure statements are also treated as CONSISTENT.
+6. The preliminary classification section is clearly labelled as an initial assessment; the reviewed findings below are the final decisions.
+7. Added ReportLab to requirements.txt so PDF export dependencies are installed with the rest of the project.
+8. Added focused regression tests for weekday/Saturday separation, matching Saturday hours, and Sunday closure agreement.
+
+Validation performed in this environment
+- Python compileall: passed.
+- Focused schedule/context tests: 8 passed.
+- Full unittest discovery: 80 tests total; 74 passed, 1 failed, 5 errored.
+- The remaining 6 failures/errors are in the existing evaluation module: one top_k expectation, four telemetry candidate expectations, and one missing evaluation_manifest.json / evaluation PDFs referenced by the tests. Those evaluation assets were not present in the supplied ZIP, and these unrelated evaluation issues are not represented as fixed.
+- No live Ollama model/PDF end-to-end test was possible in this environment. Please run with the configured local Ollama model and compare the supplied Northstar PDFs.
+
+Important
+The deterministic schedule guard covers explicit day names and weekday/weekend scope. It is not a universal semantic verifier for every possible domain or wording. Review source evidence for high-impact findings.

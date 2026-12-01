@@ -1,0 +1,7 @@
+streamlit
+PyMuPDF
+sentence-transformers
+faiss-cpu
+ollama
+pydantic
+reportlab

@@ -1,0 +1,46 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Generated outputs (keep the required directory)
+outputs/*
+!outputs/.gitkeep
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Temporary uploads and generated files
+temp_uploads/
+tmp/
+*.log
+
+# Datasets and archives
+dataset/
+datasets/
+*.zip
+
+# Model files (large files)
+*.pth
+*.pt
+*.onnx
